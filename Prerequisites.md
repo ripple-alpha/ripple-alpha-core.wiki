@@ -38,7 +38,7 @@ Before integrating, exchanges should be aware of the [partial payments](https://
 
 #### Partial Payments Warning
 
-When the [tfPartialPayment flag](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Payment#payment-flags) is enabled, the `Amount` field **_is not guaranteed to be the amount received_**. The `delivered_amount` field of a payment's metadata indicates the amount of currency actually received by the destination account. When receiving a payment, use `delivered_amount` instead of the Amount field to determine how much your account received instead.
+When the [tfPartialPayment flag](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Partial-Payment#partial-flag) is enabled, the `Amount` field **_is not guaranteed to be the amount received_**. The `delivered_amount` field of a payment's metadata indicates the amount of currency actually received by the destination account. When receiving a payment, use `delivered_amount` instead of the Amount field to determine how much your account received instead.
 
 **Warning:** Be aware that malicious actors could exploit this. For more information, see [Partial Payments](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Partial-Payments).
 
