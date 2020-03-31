@@ -44,7 +44,7 @@ When the [tfPartialPayment flag](https://github.com/ripple-alpha/ripple-alpha-co
 
 ### Accounts
 
-XLA is held in _accounts_ (also referred to as _wallets_ or _addresses_  ) on the XLA Ledger. Accounts on the XLA Ledger are different than accounts on other blockchain ledgers, such as Bitcoin, where accounts incur little to no overhead. In the XLA Ledger, account state is stored per ledger and accounts are [not easy to delete](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Accounts#deletion-of-accounts). To offset the costs associated with storing accounts, each account must hold a separate [reserve of XLA](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Reserves) that cannot be sent to others. For these reasons, Ripple Alpha recommends that institutions not create excessive or needless accounts.
+XLA is held in _accounts_ (also referred to as _wallets_ or _addresses_  ) on the XLA Ledger. Accounts on the XLA Ledger are different than accounts on other blockchain ledgers, such as Bitcoin, where accounts incur little to no overhead. In the XLA Ledger, account state is stored per ledger and accounts are not easy to delete. To offset the costs associated with storing accounts, each account must hold a separate [reserve of XLA](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Reserves) that cannot be sent to others. For these reasons, Ripple Alpha recommends that institutions not create excessive or needless accounts.
 
 To follow Ripple Alpha's recommended best practices, Alpha Exchange should create at least two new accounts on the XLA Ledger. To minimize the risks associated with a compromised secret key, Ripple Alpha recommends creating _cold_, _hot_, and _warm_ accounts (these are sometimes referred to, respectively, as cold, hot, and warm wallets). The hot/warm/cold model is intended to balance security and convenience. Exchanges listing XLA should create the following accounts:
 
@@ -288,7 +288,7 @@ A user named Charlie wants to deposit 50,000 XLA to Alpha Exchange. Doing this i
 
 1. Charlie submits a payment of 50,000  XLA (by using RippleAlphaAPI or similar software) to Alpha Exchange's [cold wallet](#accounts).
 
-    a. Charlie adds an identifier (in this case, `789`) to the payment to associate it with his account at Alpha Exchange. This is called a [_destination tag_](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Become-An-Xla-Ledger-Gateway#source-and-destination-tags). (To use this, Alpha Exchange should have set the asfRequireDest flag on all of its accounts to require all incoming payments to have a destination tag like Charlie's.
+    a. Charlie adds an identifier (in this case, `789`) to the payment to associate it with his account at Alpha Exchange. This is called a [_destination tag_](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Source-And-Destination-Tags). (To use this, Alpha Exchange should have set the asfRequireDest flag on all of its accounts to require all incoming payments to have a destination tag like Charlie's.
 
 2. The software at Alpha Exchange detects the incoming payment, and recognizes `789` as the destination tag for Charlie’s account.
 
