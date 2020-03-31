@@ -46,9 +46,9 @@ When the [tfPartialPayment flag](https://github.com/ripple-alpha/ripple-alpha-co
 
 XLA is held in _accounts_ (also referred to as _wallets_ or _addresses_  ) on the XLA Ledger. Accounts on the XLA Ledger are different than accounts on other blockchain ledgers, such as Bitcoin, where accounts incur little to no overhead. In the XLA Ledger, account state is stored per ledger and accounts are [not easy to delete](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Accounts#deletion-of-accounts). To offset the costs associated with storing accounts, each account must hold a separate [reserve of XLA](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Reserves) that cannot be sent to others. For these reasons, Ripple Alpha recommends that institutions not create excessive or needless accounts.
 
-To follow Ripple Alpha's recommended best practices, Alpha Exchange should create at least two new accounts on the XLA Ledger. To minimize the risks associated with a compromised secret key, Ripple Alpha recommends creating [_cold_, _hot_, and _warm_ accounts](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Issuing-And-Operational-Addresses) (these are sometimes referred to, respectively, as cold, hot, and warm wallets). The hot/warm/cold model is intended to balance security and convenience. Exchanges listing XLA should create the following accounts:
+To follow Ripple Alpha's recommended best practices, Alpha Exchange should create at least two new accounts on the XLA Ledger. To minimize the risks associated with a compromised secret key, Ripple Alpha recommends creating _cold_, _hot_, and _warm_ accounts (these are sometimes referred to, respectively, as cold, hot, and warm wallets). The hot/warm/cold model is intended to balance security and convenience. Exchanges listing XLA should create the following accounts:
 
-* A [_cold wallet_](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Issuing-And-Operational-Addresses#issuing-address) to securely hold the majority of XLA and customers' funds. For exchanges, this is also the address to which its users send [deposits](#deposit-xrp-into-exchange).   To provide optimal security, this account's secret key should be offline.
+* A [_cold wallet_](#issuing-address) to securely hold the majority of XLA and customers' funds. For exchanges, this is also the address to which its users send [deposits](#deposit-xla-into-exchange).   To provide optimal security, this account's secret key should be offline.
 
     If a malicious actor compromises an exchange's cold wallet, the possible consequences are:
 
@@ -64,18 +64,16 @@ To follow Ripple Alpha's recommended best practices, Alpha Exchange should creat
 
         * If a malicious actor sets the asfRequireAuth flag for the account, that cannot be unset, although this only relates to issuing currency and should not affect an exchange that is not also a gateway. Any other settings a malicious actor sets or unsets with a master key can be reverted.
 
-* One or more [_hot wallets_](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Issuing-And-Operational-Addresses#operational-addresses) to conduct the day-to-day business of managing customers' XLA withdrawals and deposits. For example, with a hot wallet, exchanges can securely support these types of automated XLA transfers. Hot wallets need to be online to service instant withdrawal requests.
+* One or more [_hot wallets_](#operational-addresses) to conduct the day-to-day business of managing customers' XLA withdrawals and deposits. For example, with a hot wallet, exchanges can securely support these types of automated XLA transfers. Hot wallets need to be online to service instant withdrawal requests.
 
-    For more information about the possible consequences of a compromised hot wallet, see [Operational Account Compromise](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Issuing-And-Operational-Addresses#operational-address-compromise).
+    For more information about the possible consequences of a compromised hot wallet, see [Operational Account Compromise](#operational-address-compromise).
 
 * Optionally, one or more warm wallets to provide an additional layer of security between the cold and hot wallets. Unlike a hot wallet, the secret key of a warm wallet does not need to be online. Additionally, you can distribute the secret keys for the warm wallet to several different people and implement [multi-signing](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Multi-Signing) to increase security.
 
-    For more information about the possible consequences of a compromised warm wallet, see [Standby Account Compromise](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Issuing-And-Operational-Addresses#standby-address-compromise).
+    For more information about the possible consequences of a compromised warm wallet, see [Standby Account Compromise](#standby-address-compromise).
 
 
 See also:
-
-* [Issuing and Operational Addresses](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Issuing-And-Operational-Addresses)
 
 * [Creating Accounts](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Accounts#creating-accounts)
 
@@ -288,9 +286,9 @@ To track [off-ledger XLA balances](#on-ledger-and-off-ledger), exchanges need to
 
 A user named Charlie wants to deposit 50,000 XLA to Alpha Exchange. Doing this involves the following steps:
 
-1. Charlie submits a payment of 50,000  XLA (by using [RippleAlphaAPI](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Ripple-Alpha-Api-Reference) or similar software) to Alpha Exchange's [cold wallet](#accounts).
+1. Charlie submits a payment of 50,000  XLA (by using RippleAlphaAPI or similar software) to Alpha Exchange's [cold wallet](#accounts).
 
-    a. Charlie adds an identifier (in this case, `789`) to the payment to associate it with his account at Alpha Exchange. This is called a [_destination tag_](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Become-An-Xla-Ledger-Gateway#source-and-destination-tags). (To use this, Alpha Exchange should have set the asfRequireDest flag on all of its accounts to require all incoming payments to have a destination tag like Charlie's. For more information, see [AccountSet Flags](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Accountset#accountset-flags)).
+    a. Charlie adds an identifier (in this case, `789`) to the payment to associate it with his account at Alpha Exchange. This is called a [_destination tag_](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Become-An-Xla-Ledger-Gateway#source-and-destination-tags). (To use this, Alpha Exchange should have set the asfRequireDest flag on all of its accounts to require all incoming payments to have a destination tag like Charlie's.
 
 2. The software at Alpha Exchange detects the incoming payment, and recognizes `789` as the destination tag for Charlie’s account.
 
@@ -579,4 +577,41 @@ Off-Ledger Balances</td>
     <td></td>
   </tr>
 </table>
+
+## Issuing Address
+
+The issuing address is like a vault. Partners, customers, and operational addresses create accounting relationships (trust lines) to the issuing address, but this address sends as few transactions as possible. Periodically, a human operator creates and signs a transaction from the issuing address to refill the balances of a standby or operational address. Ideally, the secret key used to sign these transactions should never be accessible from any internet-connected computer.
+
+Unlike a vault, the issuing address can receive payments directly from customers and partners. Since all transactions in the XLA Ledger are public, automated systems can monitor for payments to the issuing address without needing a secret key.
+
+### Issuing Address Compromise
+
+If a malicious actor learns the secret key behind a institution's issuing address, that actor can create new issuances without limit and trade them in the decentralized exchange. This would make it difficult for the financial institution to distinguish legitimately-obtained issuances and redeem them fairly. If a financial institution loses control of its issuing address, the institution must create a new issuing address, and all users who have accounting relationships with the old issuing address must create new accounting relationships with the new address.
+
+### Multiple Issuing Addresses
+
+A financial institution can issue more than one currency in the XLA Ledger from a single issuing address. However, there are some settings that apply equally to all currencies issued from an address, including the percentage for [transfer fees](transfer-fees.html) and the [global freeze](freezes.html) status. If the financial institution wants the flexibility to manage settings differently for each currency, the institution must use a different issuing address for each currency.
+
+## Operational Addresses
+
+An operational address is like a cash register. It makes payments on behalf of the institution by transferring issuances to customers and partners. To sign transactions automatically, the secret key for an operational address must be stored on a server that is connected to the internet. (The secret key can be stored encrypted, but the server must decrypt it to sign transactions.) Customers and partners do not, and should not, create accounting relationships with an operational address.
+
+Each operational address has a limited balance of issuances. When the balance of an operational address gets low, the financial institution refills it by sending a payment from the issuing address or a standby address.
+
+### Operational Address Compromise
+
+If a malicious actor learns the secret key behind an operational address, the financial institution can only lose as much currency as that operational address holds. The institution can switch to a new operational address with no action from customers and partners.
+
+
+## Standby Addresses
+
+Another optional step that an institution can take to balance risk and convenience is to use "standby addresses" as an intermediate step between the issuing address and operational addresses. The institution can fund additional XLA Ledger addresses as standby addresses, whose keys are not stored online, but are entrusted to different trusted users.
+
+When an operational address is running low on funds, a trusted user can use a standby address to refill the operational address's balance. When a standby addresses run low on funds, the institution can use the issuing address to send more currency to a standby address in a single transaction, and the standby addresses can distribute that currency among themselves if necessary. This improves security of the issuing address, allowing it to make fewer total transactions, without leaving too much money in the control of a single automated system.
+
+As with operational addresses, a standby address must have an accounting relationship with the issuing address, and not with customers or partners. All precautions that apply to operational addresses also apply to standby addresses.
+
+### Standby Address Compromise
+
+If a standby address is compromised, the consequences are like an operational address being compromised. A malicious actor can steal any balances possessed by the standby address, and the financial institution can change to a new standby address with no action from customers and partners.
 
