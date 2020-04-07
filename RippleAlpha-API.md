@@ -1,8 +1,8 @@
 # Get Started with XLA Ledger APIs
 
-The XLA Ledger's core server software is [`ripple-alpha-core`](https://github.com/ripple-alpha/ripple-alpha-core/wiki/The-Ripple-Alpha-Core-Server). You can jump straight into developing on the XLA Ledger by accessing the API of a `ripple-alpha-core` server.
+The XLA Ledger's core server software is `ripple-alpha-core`. You can jump straight into developing on the XLA Ledger by accessing the API of a `ripple-alpha-core` server.
 
-You can [run your own instance of `ripple-alpha-core`](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Install-Ripple-Alpha-Core) or use a [public server](#public-servers).
+You can [run your own instance of `ripple-alpha-core`](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Installs) or use a [public server](#public-servers).
 
 ## Public Servers
 
@@ -19,7 +19,7 @@ These public servers are not for sustained or business use, and they may become 
 
 ## Admin Access
 
-To use a `ripple-alpha-core` server's [Admin Methods](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Admin-Ripple-Alpha-Core-Methods). In this case, you should use whatever IP and port you configured the server to bind. (For example, `127.0.0.1:54321`) Additionally, to access admin functionality, you must connect from a port/IP address marked as admin in the config file.
+To use a `ripple-alpha-core` server's Admin Methods. In this case, you should use whatever IP and port you configured the server to bind. (For example, `127.0.0.1:54321`) Additionally, to access admin functionality, you must connect from a port/IP address marked as admin in the config file.
 
 The [example config file](https://github.com/ripple-alpha/ripple-alpha-core/blob/master/cfg/ripple-alpha-core-example.cfg#L1122-L1147) listens for connections on the local loopback network (127.0.0.1), with JSON-RPC (HTTP) on port 5005 and WebSocket (WS) on port 6006, and treats all connected clients as admin.
 
@@ -199,7 +199,7 @@ The fields of a successful response include:
 | `id`            | (Varies) | (WebSocket only) ID provided in the request that prompted this response |
 | `status`        | String   | (WebSocket only) The value `success` indicates the request was successfully received and understood by the server. |
 | `result.status` | String   | (JSON-RPC and Commandline) The value `success` indicates the request was successfully received and understood by the server. |
-| `type`          | String   | (WebSocket only) The value `response` indicates a successful response to a command. [Asynchronous notifications](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Subscribe) use a different value such as `ledgerClosed` or `transaction`. |
+| `type`          | String   | (WebSocket only) The value `response` indicates a successful response to a command. Asynchronous notifications use a different value such as `ledgerClosed` or `transaction`. |
 | `result`        | Object   | The result of the query; contents vary depending on the command. |
 
 ### Commandline
