@@ -68,7 +68,7 @@ To follow Ripple Alpha's recommended best practices, Alpha Exchange should creat
 
     For more information about the possible consequences of a compromised hot wallet, see [Operational Account Compromise](#operational-address-compromise).
 
-* Optionally, one or more warm wallets to provide an additional layer of security between the cold and hot wallets. Unlike a hot wallet, the secret key of a warm wallet does not need to be online. Additionally, you can distribute the secret keys for the warm wallet to several different people and implement [multi-signing](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Multi-Signing) to increase security.
+* Optionally, one or more warm wallets to provide an additional layer of security between the cold and hot wallets. Unlike a hot wallet, the secret key of a warm wallet does not need to be online. Additionally, you can distribute the secret keys for the warm wallet to several different people and implement multi-signing to increase security.
 
     For more information about the possible consequences of a compromised warm wallet, see [Standby Account Compromise](#standby-address-compromise).
 
