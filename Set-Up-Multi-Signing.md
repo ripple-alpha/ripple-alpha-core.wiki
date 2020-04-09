@@ -187,4 +187,4 @@ If the SignerList is present with the expected contents, then your address is re
 
 ## 6. Further steps
 
-At this point, your address is ready to [send a multi-signed transaction](Shttps://github.com/ripple-alpha/ripple-alpha-core/wiki/Send-A-Multi-Signed-Transaction). 
+At this point, your address is ready to [send a multi-signed transaction](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Send-A-Multi-Signed-Transaction). 
