@@ -1,6 +1,6 @@
 # ripple-alpha-core Server Doesn't Sync
 
-This page explains possible reasons a `ripple-alpha-core` server may start successfully, but get stuck in a ["connected" state](    ripple-alpha-core-server-states.html) without ever fully connecting to the network. (If the server crashes during or shortly after startup, see [Server Won't Start](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Server-Wont-Start) instead.)
+This page explains possible reasons a `ripple-alpha-core` server may start successfully, but get stuck in a ["connected" state](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Ripple-Alpha-Core-Server-States) without ever fully connecting to the network. (If the server crashes during or shortly after startup, see [Server Won't Start](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Server-Wont-Start) instead.)
 
 These instructions assume you have [installed `ripple-alpha-core`](https://github.com/ripple-alpha/ripple-alpha-core/wiki/Installs) on a supported platform.
 
