@@ -12,13 +12,21 @@ Required Version:
 # apt update
 ```
 ### 3, Install/Upgrade ripple-alpha-core
-```# apt install ripplealpha```
+```# apt install ripplealpha-core```
 
 If you've already installed older virsion of ripple-alpha-core and desire to upgrade to the latest one, run the following comannd.  
-```# apt upgrade ripplealpha```
+```# apt upgrade ripplealpha-core```
 
 To enable automatic upgrade, run the following commant.  
 ```# ln -s /opt/ripple-alpha/etc/auto-upgrade-ripplealpha /etc/cron.d/```
+
+### 4, Set symbolic link 
+```
+# sudo mkdir -p /etc/opt/ripple-alpha/
+# sudo ln -s /opt/ripple-alpha/bin/ripple-alpha-core /usr/local/bin/ripple-alpha-core
+# sudo ln -s /opt/ripple-alpha/etc/ripple-alpha-core.cfg /etc/opt/ripple-alpha/
+# sudo ln -s /opt/ripple-alpha/etc/validators.txt /etc/opt/ripple-alpha/
+```
 
 ## Fedora/Amazon Linux or other RPM based distributions
 Required Version:
