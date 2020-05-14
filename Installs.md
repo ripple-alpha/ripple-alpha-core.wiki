@@ -37,8 +37,16 @@ NOTE: If you hope to install Ripplealpha on CentOS 7 or earlier, you need to upg
 ### 1, Install YUM repository  on your system
 ```# yum install -y https://repo.ripplealpha.com/RPM/noarch/Ripplealpha-1-0.noarch.rpm```
 ### 2, Install ripple-alpha-core
-```# yum install -y Ripplealpha.x86_64```
-### 3, Upgrade ripple-alpha-core
+```# yum install -y Ripplealpha-Core-1.1-1.x86_64```
+### 3, Upgrade ripple-alpha-core-1.1-1
 If you've already installed older virsion of ripple-alpha-core and desire to upgrade to the latest one, run the following comannd.
+```# yum upgrade -y Ripplealpha-Core-1.1-1.x86_64```
 
-```# yum upgrade -y Ripplealpha.x86_64```
+### 4, Set symbolic link 
+```
+# sudo mkdir -p /etc/opt/ripple-alpha/
+# sudo ln -s /opt/ripple-alpha/bin/ripple-alpha-core /usr/local/bin/ripple-alpha-core
+# sudo ln -s /opt/ripple-alpha/etc/ripple-alpha-core.cfg /etc/opt/ripple-alpha/
+# sudo ln -s /opt/ripple-alpha/etc/validators.txt /etc/opt/ripple-alpha/
+```
+
