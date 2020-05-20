@@ -10,8 +10,8 @@ Ripple Alpha provides several public servers for the benefit of the XLA Ledger c
 
 | Operator       | Network     | JSON-RPC URL                        | WebSocket URL               | Notes                |
 |:---------------|:------------|:------------------------------------|:----------------------------|:---------------------|
-| Ripple Alpha   | **Mainnet** | `https://s1.ripplealpha.com:51236/` | `wss://s1.ripplealpha.com/` | Full-history server  |
-| Ripple Alpha   | **Mainnet** | `https://s2.ripplealpha.com:51236/` | `wss://s2.ripplealpha.com/` | Full-history server  |
+| Ripple Alpha   | **Mainnet** | `https://s1.ripplealpha.com:5005/` | `wss://s1.ripplealpha.com/` | Full-history server  |
+| Ripple Alpha   | **Mainnet** | `https://s2.ripplealpha.com:5005/` | `wss://s2.ripplealpha.com/` | Full-history server  |
 
 
 These public servers are not for sustained or business use, and they may become unavailable at any time. For regular use, you should run your own `ripple-alpha-core` server or contract someone you trust to do so.
