@@ -93,7 +93,7 @@ The commandline puts the command after any normal (dash-prefaced) commandline op
 *JSON-RPC*
 
 ```
-POST http://s1.ripplealpha.com:51236/
+POST http://s1.ripplealpha.com:5005/
 {
     "method": "account_info",
     "params": [
